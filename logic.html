@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Logic Assignment</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        input, button { padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; }
+        button { background-color: #3498db; color: white; cursor: pointer; font-weight: bold; border: none; }
+        button:hover { background-color: #2980b9; }
+        .result { margin-top: 15px; font-weight: bold; color: #27ae60; background: #e8f5e9; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center;">JS Logic Assignment</h1>
+
+    <div class="card">
+        <h2>1. Max & Min Number</h2>
+        <p>Numbers: [12, 45, 7, 89, 23, 1, 56]</p>
+        <button onclick="findMaxMin()">Find Max & Min</button>
+        <div id="maxMinResult" class="result">Result will appear here...</div>
+    </div>
+
+    <div class="card">
+        <h2>2. Password Generator</h2>
+        <input type="number" id="passLength" value="10" min="4" max="20">
+        <button onclick="generatePass()">Generate Password</button>
+        <div id="passResult" class="result">Click to generate...</div>
+    </div>
+
+    <div class="card">
+        <h2>3. Ramadan 2026 Countdown</h2>
+        <button onclick="calculateRamadan()">Check Days Left</button>
+        <div id="ramadanResult" class="result">Click to check...</div>
+    </div>
+</div>
+
+<script>
+    // --- 1. Max & Min Logic ---
+    function findMaxMin() {
+        let numbers = [12, 45, 7, 89, 23, 1, 56];
+        
+        // Manual Logic
+        let max = numbers[0];
+        let min = numbers[0];
+
+        for(let i = 1; i < numbers.length; i++) {
+            if(numbers[i] > max) { max = numbers[i]; }
+            if(numbers[i] < min) { min = numbers[i]; }
+        }
+
+        document.getElementById('maxMinResult').innerHTML = 
+            `Maximum: ${max} <br> Minimum: ${min}`;
+    }
+
+    // --- 2. Random Password Logic ---
+    function generatePass() {
+        let length = document.getElementById('passLength').value;
+        let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+        let password = "";
+        
+        for (let i = 0; i < length; i++) {
+            let randomIndex = Math.floor(Math.random() * charset.length);
+            password += charset[randomIndex];
+        }
+        document.getElementById('passResult').innerText = password;
+    }
+
+    // --- 3. Ramadan Logic ---
+    function calculateRamadan() {
+        let today = new Date();
+        // Farzi date (Taqreeban March 2026)
+        let ramadanDate = new Date("March 1, 2026"); 
+        
+        let diff = ramadanDate - today; // Difference in milliseconds
+        let daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+        if(daysLeft > 0) {
+            document.getElementById('ramadanResult').innerText = 
+                `Inshallah, ${daysLeft} days left for Ramadan 2026!`;
+        } else {
+            document.getElementById('ramadanResult').innerText = "Ramadan is here!";
+        }
+    }
+</script>
+
+</body>
+</html>
